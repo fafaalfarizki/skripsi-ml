@@ -1,0 +1,6 @@
+__pycache__/
+*.pyc
+
+knn_model.pkl
+svm_model.pkl
+scaler.pkl

@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sistem Klasifikasi Perilaku Mengemudi</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<div class="container">
+
+    <div class="header">
+
+        <h1>🚗 Sistem Klasifikasi Perilaku Mengemudi</h1>
+
+        <p>
+            Implementasi Algoritma K-Nearest Neighbor (KNN)
+            dan Support Vector Machine (SVM)
+        </p>
+
+    </div>
+
+    <div class="card">
+
+        <h2>Prediksi Perilaku Mengemudi</h2>
+
+        <form action="/predict" method="POST" enctype="multipart/form-data">
+
+            <label>Pilih Algoritma</label>
+
+            <select name="model">
+                <option value="knn">K-Nearest Neighbor (KNN)</option>
+                <option value="svm">Support Vector Machine (SVM)</option>
+            </select>
+
+            <label>Upload File CSV</label>
+
+            <input type="file" name="file" required>
+
+            <button type="submit">
+                Prediksi
+            </button>
+
+        </form>
+
+        {% if error %}
+        <div class="error-box">
+            <strong>Error :</strong><br>
+            {{ error }}
+        </div>
+        {% endif %}
+
+    </div>
+
+    {% if prediction %}
+    <div class="result">
+
+        <h2>Hasil Klasifikasi</h2>
+
+        <p>
+            <strong>Model :</strong>
+            {{ model_name }}
+        </p>
+
+        <p>
+            <strong>Nama File :</strong>
+            {{ nama_file }}
+        </p>
+
+        <p>
+            <strong>Jumlah Data Diprediksi :</strong>
+            {{ jumlah_data }}
+        </p>
+
+        <p>
+            <strong>Jumlah Fitur :</strong>
+            {{ jumlah_fitur }}
+        </p>
+
+        <p>
+            <strong>Waktu Prediksi :</strong>
+            {{ waktu_prediksi }} detik
+        </p>
+        
+        <p class="valid">
+            <strong>Status Validasi :</strong>
+            ✓ {{ validasi }}
+        </p>
+
+        <p>
+            <strong>Prediksi :</strong>
+            {{ prediction }}
+        </p>
+
+        <p>
+            <strong>Deskripsi :</strong>
+
+            {% if prediction == "Sudden Acceleration" %}
+                Kendaraan terdeteksi mengalami percepatan mendadak.
+            {% elif prediction == "Sudden Brake" %}
+                Kendaraan terdeteksi mengalami pengereman mendadak.
+            {% elif prediction == "Sudden Left Turn" %}
+                Kendaraan terdeteksi melakukan belokan kiri mendadak.
+            {% elif prediction == "Sudden Right Turn" %}
+                Kendaraan terdeteksi melakukan belokan kanan mendadak.
+            {% endif %}
+        </p>
+
+    </div>
+    {% endif %}
+
+    <div class="info">
+
+        <h3>Informasi Penelitian</h3>
+
+        <ul>
+            <li><strong>Dataset :</strong> Driving Behavior Dataset</li>
+            <li><strong>Jumlah Data :</strong> 1102</li>
+            <li><strong>Jumlah Fitur :</strong> 60</li>
+            <li><strong>Jumlah Kelas :</strong> 4</li>
+            <li><strong>Metode :</strong> K-Nearest Neighbor (KNN) dan Support Vector Machine (SVM)</li>
+        </ul>
+
+    </div>
+
+    <div class="footer">
+
+        <hr>
+
+        <h3>Pengembang Sistem</h3>
+
+        <p><strong>Nama :</strong> Alfarizki</p>
+        <p><strong>NIM :</strong> 22SA11A073</p>
+        <p><strong>Program Studi :</strong> Informatika</p>
+        <p><strong>Universitas :</strong> Universitas Amikom Purwokerto</p>
+        <p><strong>Tahun :</strong> 2026</p>
+
+    </div>
+
+</div>
+
+</body>
+</html>
