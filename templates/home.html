@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Home - Sistem Klasifikasi Perilaku Mengemudi Mobil</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<div class="navbar">
+
+    <div class="logo">
+        🚗 Driving Behavior Classification
+    </div>
+
+    <div class="menu">
+        <a href="/home">Home</a>
+        <a href="/dataset">Dataset</a>
+        <a href="/model">Model</a>
+        <a href="/predict">Predict</a>
+    </div>
+
+</div>
+
+<div class="container">
+
+    <div class="header">
+
+        <h1>🚗 </h1>
+
+        <p>
+            Implementasi Algoritma K-Nearest Neighbor (KNN)
+            dan Support Vector Machine (SVM)
+        </p>
+
+    </div>
+
+    <div class="info">
+
+<div class="info">
+
+    <h3>Tentang Penelitian</h3>
+    <div class="justify">
+
+    <p>
+        Penelitian ini membahas klasifikasi perilaku mengemudi mobil
+        menggunakan algoritma K-Nearest Neighbor (KNN) dan
+        Support Vector Machine (SVM). Data yang digunakan merupakan
+        dataset sekunder Driving Behavior Dataset yang diperoleh dari
+        Kaggle dan berisi data hasil ekstraksi fitur dari sensor
+        Accelerometer dan Gyroscope.
+    </p>
+
+    <br>
+
+    <p>
+        Sistem dikembangkan untuk mengidentifikasi empat jenis
+        perilaku mengemudi, yaitu Sudden Acceleration,
+        Sudden Right Turn, Sudden Left Turn, dan Sudden Brake.
+        Hasil penelitian menunjukkan bahwa metode machine learning
+        mampu melakukan klasifikasi perilaku mengemudi dengan tingkat
+        akurasi yang sangat baik.
+    </p>
+
+</div>
+
+<div class="info">
+
+   <div class="info">
+
+    <h3>Tujuan Penelitian</h3>
+
+    <div class="justify">
+
+        <ul>
+
+            <li>
+                Menerapkan algoritma K-Nearest Neighbor (KNN)
+                dan Support Vector Machine (SVM) untuk
+                mengklasifikasikan perilaku mengemudi
+                berdasarkan data hasil ekstraksi fitur
+                sensor Accelerometer dan Gyroscope.
+            </li>
+
+            <li>
+                Membandingkan kinerja algoritma
+                K-Nearest Neighbor (KNN) dan
+                Support Vector Machine (SVM)
+                berdasarkan hasil evaluasi model.
+            </li>
+
+            <li>
+                Menentukan algoritma dengan performa
+                terbaik dalam klasifikasi perilaku
+                mengemudi pada Driving Behavior Dataset.
+            </li>
+
+            <li>
+                Mengimplementasikan model klasifikasi
+                ke dalam aplikasi berbasis web
+                menggunakan framework Flask.
+            </li>
+
+        </ul>
+
+    </div>
+
+</div>
+
+<div class="info">
+
+    <h3>Tahapan Penelitian</h3>
+
+    <p class="justify">
+        Penelitian dilakukan melalui beberapa tahapan mulai dari studi
+        literatur, akuisisi dataset sekunder, pemahaman dataset,
+        normalisasi data menggunakan StandardScaler, pelatihan model
+        K-Nearest Neighbor (KNN) dan Support Vector Machine (SVM),
+        evaluasi model, hingga implementasi model pada aplikasi
+        berbasis web menggunakan Flask.
+    </p>
+
+    <br>
+
+    <img
+    src="{{ url_for('static', filename='images/flowchart_penelitian.png') }}"
+    alt="Flowchart Penelitian"
+    class="flowchart-img"
+    >
+
+</div>
+
+</body>
+</html>

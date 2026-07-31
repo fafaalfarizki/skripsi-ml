@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Model - Sistem Klasifikasi Perilaku Mengemudi Mobil</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<div class="navbar">
+
+    <div class="logo">
+        🚗 Driving Behavior Classification
+    </div>
+
+    <div class="menu">
+        <a href="/home">Home</a>
+        <a href="/dataset">Dataset</a>
+        <a href="/model">Model</a>
+        <a href="/predict">Predict</a>
+    </div>
+
+</div>
+
+<div class="container">
+
+    <div class="header">
+
+        <h1>🤖 Perbandingan Kinerja Algoritma KNN dan SVM</h1>
+
+        <p>
+        Hasil evaluasi model klasifikasi perilaku mengemudi
+        menggunakan algoritma K-Nearest Neighbor (KNN)
+        dan Support Vector Machine (SVM)
+        </p>
+
+    </div>
+
+    <!-- AKURASI -->
+
+    <div class="stats">
+
+        <div class="stat-card">
+            <h3>🎯 KNN</h3>
+            <h2>99.10%</h2>
+            <p>Accuracy</p>
+        </div>
+
+        <div class="stat-card">
+            <h3>🚀 SVM</h3>
+            <h2>99.55%</h2>
+            <p>Accuracy</p>
+        </div>
+
+        <div class="stat-card">
+            <h3>📈 CV KNN</h3>
+            <h2>98.41%</h2>
+            <p>Cross Validation</p>
+        </div>
+
+        <div class="stat-card">
+            <h3>🏆 CV SVM</h3>
+            <h2>99.55%</h2>
+            <p>Cross Validation</p>
+        </div>
+
+    </div>
+
+    <!-- KNN -->
+
+    <div class="info">
+
+        <h3>K-Nearest Neighbor (KNN)</h3>
+
+        <p class="justify">
+    K-Nearest Neighbor (KNN) merupakan algoritma machine learning
+    yang melakukan klasifikasi berdasarkan kedekatan jarak antara
+    data baru dengan sejumlah tetangga terdekat pada data latih.
+    Pada penelitian ini digunakan nilai K = 5 dan data telah
+    dinormalisasi menggunakan StandardScaler sebelum proses pelatihan model.
+</p>
+
+<br>
+
+<p class="justify">
+    Hasil pengujian menunjukkan bahwa algoritma KNN memperoleh
+    nilai akurasi sebesar <strong>99.10%</strong> dengan nilai
+    cross validation sebesar <strong>98.41%</strong>.
+</p>
+
+    </div>
+
+    <!-- SVM -->
+
+    <div class="info">
+
+        <h3>Support Vector Machine (SVM)</h3>
+
+        <p class="justify">
+    Support Vector Machine (SVM) merupakan algoritma machine learning
+    yang bekerja dengan mencari hyperplane terbaik untuk memisahkan
+    setiap kelas data. Pada penelitian ini digunakan kernel Radial
+    Basis Function (RBF) dan data telah dinormalisasi menggunakan
+    StandardScaler untuk meningkatkan performa klasifikasi.
+</p>
+
+<br>
+
+<p class="justify">
+    Hasil pengujian menunjukkan bahwa algoritma SVM memperoleh
+    nilai akurasi sebesar <strong>99.55%</strong> dengan nilai
+    cross validation sebesar <strong>99.55%</strong>.
+</p>
+
+    </div>
+
+<div class="info">
+
+    <h3>📊 Confusion Matrix KNN</h3>
+
+    <img
+    src="{{ url_for('static', filename='images/confusion_knn.png') }}"
+    class="confusion-img"
+>
+
+</div>
+
+<div class="info">
+
+    <h3>📊 Confusion Matrix SVM</h3>
+
+    <img
+    src="{{ url_for('static', filename='images/confusion_svm.png') }}"
+    class="confusion-img"
+>
+
+</div>
+
+
+<div class="result">
+
+    <h2>🏆 Model Terbaik</h2>
+
+    <p>
+        Berdasarkan hasil evaluasi, algoritma
+        <strong>Support Vector Machine (SVM)</strong>
+        menjadi model terbaik pada penelitian ini.
+    </p>
+
+    <br>
+
+    <p><strong>Accuracy :</strong> 99.55%</p>
+    <p><strong>Cross Validation :</strong> 99.55%</p>
+    <p><strong>Kernel :</strong> RBF</p>
+
+</div>
+
+    <!-- KESIMPULAN -->
+
+    <div class="info">
+
+        <h3>Kesimpulan Perbandingan</h3>
+
+        <p>
+            Berdasarkan hasil pengujian yang dilakukan,
+            algoritma Support Vector Machine (SVM)
+            memperoleh nilai akurasi sebesar
+            <strong>99.55%</strong>,
+            lebih tinggi dibandingkan
+            K-Nearest Neighbor (KNN)
+            yang memperoleh nilai akurasi
+            <strong>99.10%</strong>.
+        </p>
+
+        <br>
+
+        <p>
+            Hasil cross validation juga menunjukkan
+            bahwa SVM memiliki performa yang lebih stabil
+            dengan nilai rata-rata sebesar
+            <strong>99.55%</strong>.
+        </p>
+
+        <br>
+
+        <p>
+            Oleh karena itu,
+            algoritma SVM dapat dianggap sebagai
+            model terbaik pada penelitian ini.
+        </p>
+
+    </div>
+
+</div>
+
+</body>
+</html>

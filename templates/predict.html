@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Predict - Sistem Klasifikasi Perilaku Mengemudi Mobil</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<div class="navbar">
+
+    <div class="logo">
+        🚗 Driving Behavior Classification
+    </div>
+
+    <div class="menu">
+        <a href="/home">Home</a>
+        <a href="/dataset">Dataset</a>
+        <a href="/model">Model</a>
+        <a href="/predict">Predict</a>
+    </div>
+
+</div>
+
+<div class="container">
+
+    <div class="header">
+
+        <h1 style="color:red;">
+        🚨TEST PREDICT🚨
+        </h1>
+
+        <p>
+            Upload file CSV untuk melakukan klasifikasi
+            menggunakan algoritma KNN atau SVM
+        </p>
+
+    </div>
+
+    <div class="card">
+
+        <h2>Prediksi Perilaku Mengemudi</h2>
+
+        <form action="/predict-result" method="POST" enctype="multipart/form-data">
+
+            <label>Pilih Algoritma</label>
+
+            <select name="model">
+                <option value="knn">K-Nearest Neighbor (KNN)</option>
+                <option value="svm">Support Vector Machine (SVM)</option>
+            </select>
+
+            <label>Upload File CSV</label>
+
+            <input type="file" name="file" required>
+
+            <button type="submit">
+                Prediksi
+            </button>
+
+        </form>
+
+        {% if error %}
+        <div class="error-box">
+            {{ error }}
+        </div>
+        {% endif %}
+
+    </div>
+
+    {% if prediction %}
+    <div class="result">
+
+        <h2>Hasil Klasifikasi</h2>
+
+        <p><strong>Model :</strong> {{ model_name }}</p>
+        <p><strong>Nama File :</strong> {{ nama_file }}</p>
+        <p><strong>Jumlah Data :</strong> {{ jumlah_data }}</p>
+        <p><strong>Jumlah Fitur :</strong> {{ jumlah_fitur }}</p>
+        <p><strong>Waktu Prediksi :</strong> {{ waktu_prediksi }} detik</p>
+
+        <p class="valid">
+            ✓ {{ validasi }}
+        </p>
+
+        <p>
+            <strong>Prediksi :</strong>
+            {{ prediction }}
+        </p>
+
+    </div>
+    {% endif %}
+
+</div>
+
+</body>
+</html>

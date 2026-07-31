@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sistem Klasifikasi Perilaku Mengemudi Mobil</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<div class="navbar">
+
+    <div class="logo">
+        🚗 Driving Behavior Classification
+    </div>
+
+    <div class="menu">
+        <a href="#statistik">Statistik</a>
+        <a href="#dataset">Dataset</a>
+        <a href="#prediksi">Prediksi</a>
+        <a href="#pengembang">Pengembang</a>
+    </div>
+
+</div>
+
+<div class="container">
+
+    <div class="header">
+
+        <h1>🚗 Sistem Klasifikasi Perilaku Mengemudi Mobil</h1>
+
+        <p>
+            Implementasi Algoritma K-Nearest Neighbor (KNN)
+            dan Support Vector Machine (SVM)
+        </p>
+
+    </div>
+
+    <!-- Statistik -->
+
+    <div id="statistik" class="stats">
+
+        <div class="stat-card">
+            <h3>📊 Data</h3>
+            <h2>1102</h2>
+            <p>Dataset</p>
+        </div>
+
+        <div class="stat-card">
+            <h3>🧠 Fitur</h3>
+            <h2>60</h2>
+            <p>Feature Extraction</p>
+        </div>
+
+        <div class="stat-card">
+            <h3>🎯 KNN</h3>
+            <h2>99.10%</h2>
+            <p>Akurasi</p>
+        </div>
+
+        <div class="stat-card">
+            <h3>🚀 SVM</h3>
+            <h2>99.55%</h2>
+            <p>Akurasi</p>
+        </div>
+
+    </div>
+
+    <!-- Prediksi -->
+
+    <div id="prediksi" class="card">
+
+        <h2>Prediksi Perilaku Mengemudi Mobil</h2>
+
+        <form action="/predict" method="POST" enctype="multipart/form-data">
+
+            <label>Pilih Algoritma</label>
+
+            <select name="model">
+                <option value="knn">K-Nearest Neighbor (KNN)</option>
+                <option value="svm">Support Vector Machine (SVM)</option>
+            </select>
+
+            <label>Upload File CSV</label>
+
+            <input type="file" name="file" required>
+
+            <button type="submit">
+                Prediksi
+            </button>
+
+        </form>
+
+        {% if error %}
+        <div class="error-box">
+            {{ error }}
+        </div>
+        {% endif %}
+
+    </div>
+
+    {% if prediction %}
+    <div class="result">
+
+        <h2>Hasil Klasifikasi</h2>
+
+        <p><strong>Model :</strong> {{ model_name }}</p>
+        <p><strong>Nama File :</strong> {{ nama_file }}</p>
+        <p><strong>Jumlah Data :</strong> {{ jumlah_data }}</p>
+        <p><strong>Jumlah Fitur :</strong> {{ jumlah_fitur }}</p>
+        <p><strong>Waktu Prediksi :</strong> {{ waktu_prediksi }} detik</p>
+
+        <p class="valid">
+            ✓ {{ validasi }}
+        </p>
+
+        <p>
+            <strong>Prediksi :</strong>
+            {{ prediction }}
+        </p>
+
+    </div>
+    {% endif %}
+
+    <!-- Dataset -->
+
+    <div id="dataset" class="info">
+
+        <h3>Informasi Dataset</h3>
+
+        <ul>
+
+            <li>
+                <strong>Sumber Dataset :</strong>
+                Driving Behavior Dataset (Kaggle)
+            </li>
+
+            <li>
+                <strong>Jumlah Data :</strong>
+                1102
+            </li>
+
+            <li>
+                <strong>Jumlah Fitur :</strong>
+                60
+            </li>
+
+            <li>
+                <strong>Sensor :</strong>
+                Accelerometer dan Gyroscope
+            </li>
+
+            <li>
+                <strong>Kelas :</strong>
+                Sudden Acceleration,
+                Sudden Right Turn,
+                Sudden Left Turn,
+                Sudden Brake
+            </li>
+
+        </ul>
+
+    </div>
+
+    <!-- Tahapan -->
+
+    <div class="info">
+
+        <h3>Tahapan Penelitian</h3>
+
+        <ul>
+            <li>Pengumpulan Dataset</li>
+            <li>Preprocessing Data</li>
+            <li>Feature Extraction</li>
+            <li>Normalisasi Data (StandardScaler)</li>
+            <li>Pelatihan Model KNN dan SVM</li>
+            <li>Evaluasi Model</li>
+            <li>Implementasi Flask</li>
+        </ul>
+
+    </div>
+
+    <!-- Footer -->
+
+    <div id="pengembang" class="footer">
+
+        <h3>Pengembang Sistem</h3>
+
+        <p><strong>Nama :</strong> Alfarizki Praguma Margiono</p>
+        <p><strong>NIM :</strong> 22SA11A073</p>
+        <p><strong>Program Studi :</strong> Informatika</p>
+        <p><strong>Universitas :</strong> Universitas Amikom Purwokerto</p>
+        <p><strong>Tahun :</strong> 2026</p>
+
+    </div>
+
+</div>
+
+</body>
+</html>
