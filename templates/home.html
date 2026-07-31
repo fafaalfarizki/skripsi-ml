@@ -3,133 +3,138 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
     <title>Home - Sistem Klasifikasi Perilaku Mengemudi Mobil</title>
-    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+
+    <link
+        rel="stylesheet"
+        href="{{ url_for('static', filename='style.css') }}"
+    >
 </head>
+
 <body>
 
-<div class="navbar">
+    <!-- NAVBAR -->
+    <div class="navbar">
 
-    <div class="logo">
-        🚗 Driving Behavior Classification
-    </div>
+        <!-- Logo dapat diklik untuk kembali ke halaman Home -->
+        <a href="{{ url_for('home') }}" class="logo">
+            <span>🚗</span>
+            <span>Driving Behavior Classification</span>
+        </a>
 
-    <div class="menu">
-        <a href="/home">Home</a>
-        <a href="/dataset">Dataset</a>
-        <a href="/model">Model</a>
-        <a href="/predict">Predict</a>
-    </div>
-
-</div>
-
-<div class="container">
-
-    <div class="header">
-
-        <h1>🚗 </h1>
-
-        <p>
-            Implementasi Algoritma K-Nearest Neighbor (KNN)
-            dan Support Vector Machine (SVM)
-        </p>
+        <div class="menu">
+            <a href="{{ url_for('home') }}">Home</a>
+            <a href="{{ url_for('dataset') }}">Dataset</a>
+            <a href="{{ url_for('model') }}">Model</a>
+            <a href="{{ url_for('predict_page') }}">Predict</a>
+        </div>
 
     </div>
 
-    <div class="info">
 
-<div class="info">
+    <main class="container">
 
-    <h3>Tentang Penelitian</h3>
-    <div class="justify">
+        <!-- JUDUL HALAMAN -->
+        <div class="header">
 
-    <p>
-        Penelitian ini membahas klasifikasi perilaku mengemudi mobil
-        menggunakan algoritma K-Nearest Neighbor (KNN) dan
-        Support Vector Machine (SVM). Data yang digunakan merupakan
-        dataset sekunder Driving Behavior Dataset yang diperoleh dari
-        Kaggle dan berisi data hasil ekstraksi fitur dari sensor
-        Accelerometer dan Gyroscope.
-    </p>
+            <div class="header-icon">
+                🚗
+            </div>
 
-    <br>
+            <h1>
+                Driving Behavior Classification
+            </h1>
 
-    <p>
-        Sistem dikembangkan untuk mengidentifikasi empat jenis
-        perilaku mengemudi, yaitu Sudden Acceleration,
-        Sudden Right Turn, Sudden Left Turn, dan Sudden Brake.
-        Hasil penelitian menunjukkan bahwa metode machine learning
-        mampu melakukan klasifikasi perilaku mengemudi dengan tingkat
-        akurasi yang sangat baik.
-    </p>
+            <p>
+                Implementasi Algoritma K-Nearest Neighbor (KNN)
+                dan Support Vector Machine (SVM)
+            </p>
 
-</div>
+        </div>
 
-<div class="info">
 
-   <div class="info">
+        <!-- TENTANG PENELITIAN -->
+        <div class="info">
 
-    <h3>Tujuan Penelitian</h3>
+            <h3>Tentang Penelitian</h3>
 
-    <div class="justify">
+            <div class="justify">
 
-        <ul>
+                <p>
+                    Penelitian ini membandingkan algoritma K-Nearest Neighbor (KNN)
+                    dan Support Vector Machine (SVM) untuk mengklasifikasikan perilaku
+                    mengemudi mobil berdasarkan 60 fitur hasil ekstraksi sensor
+                    accelerometer dan gyroscope.
+                </p>
 
-            <li>
-                Menerapkan algoritma K-Nearest Neighbor (KNN)
-                dan Support Vector Machine (SVM) untuk
-                mengklasifikasikan perilaku mengemudi
-                berdasarkan data hasil ekstraksi fitur
-                sensor Accelerometer dan Gyroscope.
-            </li>
+                <p>
+                    Data yang digunakan berasal dari Driving Behavior Dataset dengan
+                    empat kelas target, yaitu Sudden Acceleration, Sudden Right Turn,
+                    Sudden Left Turn, dan Sudden Brake. Kedua model kemudian
+                    diimplementasikan ke dalam aplikasi web berbasis Flask.
+                </p>
 
-            <li>
-                Membandingkan kinerja algoritma
-                K-Nearest Neighbor (KNN) dan
-                Support Vector Machine (SVM)
-                berdasarkan hasil evaluasi model.
-            </li>
+            </div>
 
-            <li>
-                Menentukan algoritma dengan performa
-                terbaik dalam klasifikasi perilaku
-                mengemudi pada Driving Behavior Dataset.
-            </li>
+        </div>
 
-            <li>
-                Mengimplementasikan model klasifikasi
-                ke dalam aplikasi berbasis web
-                menggunakan framework Flask.
-            </li>
 
-        </ul>
+        <!-- TUJUAN PENELITIAN -->
+        <div class="info">
 
-    </div>
+            <h3>Tujuan Penelitian</h3>
 
-</div>
+            <div class="justify">
 
-<div class="info">
+                <ul>
 
-    <h3>Tahapan Penelitian</h3>
+                    <li>
+                        Mengevaluasi kinerja kedua algoritma menggunakan accuracy,
+                        precision, recall, F1-score, confusion matrix, dan
+                        5-Fold Cross-Validation.
+                    </li>
 
-    <p class="justify">
-        Penelitian dilakukan melalui beberapa tahapan mulai dari studi
-        literatur, akuisisi dataset sekunder, pemahaman dataset,
-        normalisasi data menggunakan StandardScaler, pelatihan model
-        K-Nearest Neighbor (KNN) dan Support Vector Machine (SVM),
-        evaluasi model, hingga implementasi model pada aplikasi
-        berbasis web menggunakan Flask.
-    </p>
+                    <li>
+                        Membandingkan hasil evaluasi untuk menentukan algoritma yang
+                        menunjukkan kinerja lebih baik pada dataset penelitian.
+                    </li>
 
-    <br>
+                    <li>
+                        Mengimplementasikan model KNN dan SVM ke dalam aplikasi web
+                        berbasis Flask untuk melakukan prediksi dari file CSV yang
+                        berisi 60 fitur.
+                    </li>
+                </ul>
 
-    <img
-    src="{{ url_for('static', filename='images/flowchart_penelitian.png') }}"
-    alt="Flowchart Penelitian"
-    class="flowchart-img"
-    >
+            </div>
 
-</div>
+        </div>
+
+
+        <!-- TAHAPAN PENELITIAN -->
+        <div class="info">
+
+            <h3>Tahapan Penelitian</h3>
+
+            <p class="justify">
+                Penelitian dilakukan melalui beberapa tahapan mulai dari
+                studi literatur, akuisisi dataset sekunder, pemahaman
+                dataset, normalisasi data menggunakan StandardScaler,
+                pelatihan model K-Nearest Neighbor (KNN) dan Support Vector
+                Machine (SVM), evaluasi model, hingga implementasi model
+                pada aplikasi berbasis web menggunakan Flask.
+            </p>
+
+            <img
+                src="{{ url_for('static', filename='images/flowchart_penelitian.png') }}"
+                alt="Flowchart Tahapan Penelitian"
+                class="flowchart-img"
+            >
+
+        </div>
+
+    </main>
 
 </body>
 </html>
